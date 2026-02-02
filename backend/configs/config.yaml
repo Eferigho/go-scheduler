@@ -1,0 +1,12 @@
+server:
+  port: 50051
+  host: "0.0.0.0"
+  grpc_web_port: 8080  # HTTP port for gRPC-Web (browser clients)
+
+database:
+  url: "postgres://postgres:efe123@@@localhost:5432/scheduler?sslmode=disable"
+  max_open_conns: 25
+  max_idle_conns: 5
+
+logging:
+  level: "info"

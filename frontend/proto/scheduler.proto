@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package scheduler;
+
+option go_package = "github.com/Eferigho/go-scheduler/api/proto/scheduler";
+
+// SchedulerService manages appointments.
+service SchedulerService {
+  rpc CreateAppointment(CreateAppointmentRequest) returns (CreateAppointmentResponse);
+  rpc GetAppointment(GetAppointmentRequest) returns (GetAppointmentResponse);
+  rpc ListAppointments(ListAppointmentsRequest) returns (ListAppointmentsResponse);
+  rpc DeleteAppointment(DeleteAppointmentRequest) returns (DeleteAppointmentResponse);
+  rpc Check(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Appointment represents a scheduled appointment.
+message Appointment {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  int64 start_time = 4;  // Unix timestamp
+  int64 end_time = 5;    // Unix timestamp
+  string user_id = 6;
+  int64 created_at = 7;
+  int64 updated_at = 8;
+}
+
+message CreateAppointmentRequest {
+  string title = 1;
+  string description = 2;
+  int64 start_time = 3;
+  int64 end_time = 4;
+  string user_id = 5;
+}
+
+message CreateAppointmentResponse {
+  Appointment appointment = 1;
+}
+
+message GetAppointmentRequest {
+  string id = 1;
+}
+
+message GetAppointmentResponse {
+  Appointment appointment = 1;
+}
+
+message ListAppointmentsRequest {
+  string user_id = 1;    // optional filter by user
+  int64 from_time = 2;   // optional start of range (Unix timestamp)
+  int64 to_time = 3;    // optional end of range (Unix timestamp)
+}
+
+message ListAppointmentsResponse {
+  repeated Appointment appointments = 1;
+}
+
+message DeleteAppointmentRequest {
+  string id = 1;
+}
+
+message DeleteAppointmentResponse {}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  bool ok = 1;
+}
